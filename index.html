@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CatatDuit — Unduh aplikasi pencatat pengeluaran</title>
+<meta name="description" content="CatatDuit mencatat pengeluaran lewat foto struk, suara, atau notifikasi pembayaran. Data tersimpan di HP-mu. Unduh APK resmi di sini." />
+<meta property="og:title" content="CatatDuit — Catat pengeluaran, tanpa ribet." />
+<meta property="og:description" content="Foto struk, suara, atau notifikasi pembayaran. Data tetap di HP-mu." />
+<meta property="og:image" content="assets/app-icon.png" />
+<link rel="icon" href="assets/favicon.png" />
+<style>
+  :root { --cobalt:#1D5FD6; --deep:#123F9A; --ink:#1B1D1F; --muted:#5C6064; --ground:#F3F5F7; --soft:#DCF1FF; --amber:#FFB938; --ok:#2F7A45; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ink); background: var(--ground); line-height: 1.55; }
+  a { color: var(--cobalt); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header.top { padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 40px; height: 40px; border-radius: 12px; }
+  .brand b { color: var(--cobalt); font-weight: 700; }
+  .hero { background: radial-gradient(900px 500px at 70% 0%, #2B72EA, var(--cobalt) 55%, var(--deep)); color: #fff; border-radius: 28px; padding: 40px 28px 0; overflow: hidden; position: relative; }
+  .hero h1 { font-size: clamp(32px, 7vw, 52px); line-height: 1.05; letter-spacing: -1.5px; font-weight: 800; max-width: 12em; }
+  .hero p.lead { margin-top: 14px; font-size: 18px; opacity: .92; max-width: 30em; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; background: #fff; color: var(--deep); font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 999px; text-decoration: none; box-shadow: 0 10px 24px rgba(7,26,66,.35); }
+  .cta:active { transform: scale(.98); }
+  .meta { margin-top: 14px; font-size: 14px; opacity: .85; min-height: 22px; }
+  .mascots { display: flex; justify-content: center; align-items: flex-end; gap: 4px; margin-top: 18px; }
+  .mascots img { width: 28%; max-width: 190px; height: auto; margin-bottom: -6px; }
+  .mascots img:nth-child(2) { width: 32%; max-width: 220px; }
+  section { margin-top: 44px; }
+  h2 { font-size: 26px; letter-spacing: -.5px; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 18px; }
+  .card { background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 8px 18px rgba(11,42,102,.07); }
+  .steps { display: grid; gap: 14px; }
+  .step { display: flex; gap: 14px; background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 8px 18px rgba(11,42,102,.07); }
+  .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--soft); color: #0A3A80; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .step h3 { font-size: 17px; margin-bottom: 2px; }
+  .step p { color: var(--muted); font-size: 15px; }
+  .grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  figure.ill { background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 8px 18px rgba(11,42,102,.07); }
+  figure.ill svg { width: 100%; height: auto; display: block; }
+  figure.ill figcaption { margin-top: 10px; font-size: 15px; }
+  figure.ill figcaption b { display: block; font-size: 16px; }
+  figure.ill figcaption span { color: var(--muted); }
+  .note { background: #FFF3D9; border-radius: 14px; padding: 14px 16px; font-size: 15px; color: #4A2F00; margin-top: 14px; }
+  .tick { display: inline-block; background: #E4F2E6; color: #1F5E33; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; }
+  code, .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; word-break: break-all; }
+  .fp { background: var(--ground); border-radius: 10px; padding: 10px 12px; margin: 8px 0 14px; }
+  details { background: #fff; border-radius: 14px; padding: 4px 18px; margin-bottom: 10px; box-shadow: 0 8px 18px rgba(11,42,102,.07); }
+  summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; float: right; color: var(--cobalt); font-weight: 700; }
+  details[open] summary::after { content: '–'; }
+  details p, details ul { padding-bottom: 14px; color: var(--muted); font-size: 15px; }
+  details ul { padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { padding: 10px 0; border-bottom: 1px solid #EEF1F4; vertical-align: top; }
+  td:first-child { font-weight: 600; width: 38%; padding-right: 12px; }
+  footer { margin: 56px 0 40px; text-align: center; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="./"><img src="assets/app-icon.png" alt="" />Catat<b>Duit</b></a></header>
+
+  <div class="hero">
+    <h1>Catat pengeluaran, tanpa ribet.</h1>
+    <p class="lead">Foto struk, bicara, atau biarkan notifikasi pembayaran dicatat. Data tetap di HP-mu.</p>
+    <a class="cta" id="dl" href="https://github.com/wsafaat/catatduit-app/releases/latest/download/CatatDuit.apk">Unduh untuk Android</a>
+    <div class="meta" id="meta">APK resmi dari GitHub Releases</div>
+    <div class="mascots">
+      <img src="assets/mascot-tebal.png" alt="Si Tebal, dompet gendut berisi uang" />
+      <img src="assets/mascot-koin.png" alt="Koin, maskot CatatDuit" />
+      <img src="assets/mascot-genjot.png" alt="Si Genjot, koin berikat kepala" />
+    </div>
+  </div>
+
+  <section id="pasang">
+    <h2>Cara memasang</h2>
+    <p class="sub">Aplikasi ini dibagikan sebagai berkas APK, jadi Android akan menanyakan izin pemasangan.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><h3>Unduh APK</h3><p>Ketuk tombol Unduh di atas. Pakai Chrome; kalau muncul "berkas ini mungkin berbahaya", pilih <b>Tetap unduh</b>.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Izinkan pemasangan</h3><p>Buka berkas yang diunduh. Android meminta izin "Pasang aplikasi tidak dikenal" untuk Chrome atau Files. Nyalakan sekali saja.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>Jika Play Protect bertanya</h3><p>Pilih <b>Detail lainnya</b> lalu <b>Tetap pasang</b>. Ini muncul karena CatatDuit belum ada di Play Store.</p></div></div>
+      <div class="step"><div class="num">4</div><div><h3>Buka CatatDuit</h3><p>Izin kamera dan mikrofon hanya diminta saat kamu memakai fitur foto struk atau suara.</p></div></div>
+    </div>
+    <div class="note">Butuh Android 7.0 atau lebih baru. Berlaku untuk HP 32-bit maupun 64-bit.</div>
+  </section>
+
+  <section id="notifikasi">
+    <h2>Aktifkan catat otomatis dari notifikasi</h2>
+    <p class="sub">CatatDuit bisa menyiapkan catatan dari notifikasi GoPay, OVO, DANA, dan aplikasi pembayaran lain. Kamu tinggal mengonfirmasi. Fitur ini perlu tiga langkah karena Android membatasinya untuk aplikasi di luar Play Store.</p>
+    <div class="grid2">
+      <figure class="ill">
+        <svg viewBox="0 0 240 200" role="img" aria-label="Info aplikasi, menu titik tiga, Izinkan setelan terbatas">
+          <rect x="6" y="6" width="228" height="188" rx="16" fill="#F3F5F7"/>
+          <rect x="6" y="6" width="228" height="38" rx="16" fill="#fff"/><rect x="6" y="28" width="228" height="16" fill="#fff"/>
+          <text x="20" y="31" font-size="13" font-weight="700" fill="#1B1D1F">Info aplikasi</text>
+          <circle cx="212" cy="25" r="2.2" fill="#1B1D1F"/><circle cx="212" cy="32" r="2.2" fill="#1B1D1F"/><circle cx="212" cy="18" r="2.2" fill="#1B1D1F"/>
+          <rect x="20" y="58" width="36" height="36" rx="10" fill="#1D5FD6"/><text x="30" y="82" font-size="18" font-weight="800" fill="#fff">C</text>
+          <text x="66" y="80" font-size="14" font-weight="700" fill="#1B1D1F">CatatDuit</text>
+          <rect x="108" y="40" width="120" height="48" rx="10" fill="#fff" stroke="#DCE3EB"/>
+          <rect x="108" y="40" width="120" height="48" rx="10" fill="#DCF1FF" stroke="#1D5FD6" stroke-width="2"/>
+          <text x="118" y="62" font-size="11.5" font-weight="700" fill="#0A3A80">Izinkan setelan</text>
+          <text x="118" y="77" font-size="11.5" font-weight="700" fill="#0A3A80">terbatas</text>
+          <rect x="20" y="110" width="200" height="22" rx="6" fill="#fff"/><rect x="20" y="138" width="200" height="22" rx="6" fill="#fff"/>
+        </svg>
+        <figcaption><b>1. Izinkan setelan terbatas</b><span>Info aplikasi CatatDuit, ketuk ⋮ di kanan atas, pilih <i>Izinkan setelan terbatas</i>. Tombol "Buka info aplikasi" ada di layar Notifikasi pembayaran di dalam aplikasi.</span></figcaption>
+      </figure>
+      <figure class="ill">
+        <svg viewBox="0 0 240 200" role="img" aria-label="Akses notifikasi, CatatDuit dinyalakan">
+          <rect x="6" y="6" width="228" height="188" rx="16" fill="#F3F5F7"/>
+          <rect x="6" y="6" width="228" height="38" rx="16" fill="#fff"/><rect x="6" y="28" width="228" height="16" fill="#fff"/>
+          <text x="20" y="31" font-size="13" font-weight="700" fill="#1B1D1F">Akses notifikasi</text>
+          <g><rect x="16" y="56" width="208" height="38" rx="10" fill="#fff"/><text x="28" y="79" font-size="12.5" fill="#5C6064">Aplikasi lain</text><rect x="178" y="68" width="34" height="18" rx="9" fill="#D6D9DD"/><circle cx="187" cy="77" r="7" fill="#fff"/></g>
+          <g><rect x="16" y="102" width="208" height="46" rx="10" fill="#fff" stroke="#1D5FD6" stroke-width="2"/><rect x="26" y="112" width="26" height="26" rx="8" fill="#1D5FD6"/><text x="33" y="131" font-size="14" font-weight="800" fill="#fff">C</text><text x="62" y="130" font-size="13" font-weight="700" fill="#1B1D1F">CatatDuit</text><rect x="178" y="116" width="34" height="18" rx="9" fill="#2F7A45"/><circle cx="203" cy="125" r="7" fill="#fff"/></g>
+        </svg>
+        <figcaption><b>2. Nyalakan akses notifikasi</b><span>Buka Pengaturan akses notifikasi lewat tombol di aplikasi, lalu nyalakan CatatDuit dan setujui.</span></figcaption>
+      </figure>
+      <figure class="ill">
+        <svg viewBox="0 0 240 200" role="img" aria-label="Kartu Pembayaran baru di Beranda">
+          <rect x="6" y="6" width="228" height="188" rx="16" fill="#F3F5F7"/>
+          <rect x="20" y="18" width="200" height="78" rx="14" fill="#1D5FD6"/>
+          <text x="34" y="44" font-size="12" font-weight="700" fill="#fff">CatatDuit</text>
+          <text x="34" y="80" font-size="14" font-weight="800" fill="#fff">Santuy, masih aman</text>
+          <rect x="20" y="108" width="200" height="52" rx="14" fill="#FFF3D9"/>
+          <circle cx="46" cy="134" r="14" fill="#1D5FD6"/><text x="41.5" y="139" font-size="14" font-weight="700" fill="#fff">1</text>
+          <text x="70" y="131" font-size="13" font-weight="700" fill="#1B1D1F">Pembayaran baru</text>
+          <text x="70" y="147" font-size="11.5" fill="#92400E">Cek, lalu catat</text>
+          <path d="M204 128 l6 6 -6 6" stroke="#92400E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <figcaption><b>3. Konfirmasi di Beranda</b><span>Pembayaran yang terdeteksi muncul di kartu Pembayaran baru. Ketuk Catat atau Abaikan. Tidak ada yang tersimpan sebelum kamu setuju.</span></figcaption>
+      </figure>
+    </div>
+    <details style="margin-top:14px"><summary>Tetap tidak masuk? Cek pengaturan HP</summary>
+      <ul>
+        <li><b>Xiaomi, Redmi, POCO:</b> Pengaturan → Aplikasi → Kelola aplikasi → CatatDuit → nyalakan <i>Mulai otomatis</i> dan atur Penghemat baterai ke <i>Tanpa batasan</i>.</li>
+        <li><b>Oppo, Realme, Vivo:</b> izinkan <i>Peluncuran otomatis</i> dan atur penggunaan baterai ke <i>Tanpa batasan</i>.</li>
+        <li><b>Samsung:</b> Pengaturan → Baterai → Batas penggunaan di latar belakang → keluarkan CatatDuit dari daftar <i>Aplikasi tidur</i>.</li>
+        <li>Setelah mengubah pengaturan, buka CatatDuit lalu ketuk <i>Periksa lagi</i> di layar Notifikasi pembayaran.</li>
+        <li>Nama menu bisa berbeda tiap merek dan versi Android; gambar di atas hanya ilustrasi.</li>
+      </ul>
+    </details>
+    <details><summary>Apa yang dibaca dan tidak dibaca?</summary>
+      <p>Hanya notifikasi dari aplikasi pembayaran dan m-banking yang ada di daftar putih CatatDuit. Notifikasi lain, kode OTP, dan promo diabaikan. Isinya diproses di HP dan tidak dikirim ke server mana pun. Kamu bisa mencabut akses kapan saja di Pengaturan akses notifikasi.</p>
+    </details>
+  </section>
+
+  <section id="verifikasi">
+    <h2>Pastikan unduhan asli</h2>
+    <p class="sub">Unduh hanya dari halaman ini atau dari <a href="https://github.com/wsafaat/catatduit-app/releases">GitHub Releases</a> resmi. Jangan memasang CatatDuit dari tautan lain.</p>
+    <div class="card">
+      <table>
+        <tr><td>Sidik jari tanda tangan (SHA-256)</td><td><div class="fp mono">35:41:6F:F4:1E:77:75:0C:3A:C5:37:0F:0E:A1:A7:DE:B8:BF:05:81:56:99:2B:7F:0A:65:B0:FF:50:5C:21:1F</div>Semua versi resmi CatatDuit memakai tanda tangan yang sama. Setelah dipasang, Android menolak pembaruan yang tanda tangannya berbeda.</td></tr>
+        <tr><td>Checksum APK (SHA-256)</td><td>Tertera di catatan setiap rilis dan di berkas <code>SHA256SUMS.txt</code>. Cocokkan dengan perintah <code>sha256sum CatatDuit.apk</code> (Linux/Mac) atau <code>certutil -hashfile CatatDuit.apk SHA256</code> (Windows).</td></tr>
+        <tr><td>Nama paket</td><td><code>id.catatduit.app</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="privasi">
+    <h2>Privasi singkat</h2>
+    <div class="card">
+      <table>
+        <tr><td>Data transaksi</td><td>Disimpan hanya di HP-mu. Tidak ada akun, tidak ada server CatatDuit.</td></tr>
+        <tr><td>Kamera</td><td>Dipakai saat memotret struk. Foto dibaca di HP dan hanya disimpan bila kamu menyimpannya bersama transaksi.</td></tr>
+        <tr><td>Mikrofon</td><td>Dipakai saat merekam suara untuk dicatat sebagai pengeluaran.</td></tr>
+        <tr><td>Galeri</td><td>Hanya menulis: kartu karakter bisa disimpan ke galeri atas perintahmu. CatatDuit tidak membaca foto-fotomu.</td></tr>
+        <tr><td>Akses notifikasi</td><td>Opsional. Hanya aplikasi pembayaran tertentu; setiap catatan menunggu konfirmasimu.</td></tr>
+        <tr><td>Internet &amp; Google</td><td>Hanya bila kamu memilih cadangan ke Google Drive. Tanpa itu, aplikasi bekerja tanpa jaringan.</td></tr>
+        <tr><td>Iklan &amp; pelacak</td><td>Tidak ada.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="tanya">
+    <h2>Pertanyaan umum</h2>
+    <details><summary>Kenapa muncul peringatan saat memasang?</summary><p>Android dan Play Protect memberi peringatan untuk setiap aplikasi di luar Play Store, apa pun isinya. Cocokkan sidik jari di atas bila ingin yakin, lalu pilih Tetap pasang.</p></details>
+    <details><summary>Muncul "Aplikasi tidak terpasang"?</summary><p>Hapus versi CatatDuit lama yang bertanda tangan berbeda (cadangkan datamu dulu di Profil → Data dan cadangan), lalu pasang ulang. Pastikan ruang penyimpanan cukup.</p></details>
+    <details><summary>Bagaimana memperbarui?</summary><p>Unduh APK terbaru dari halaman ini dan pasang di atas yang lama. Data tetap ada selama tanda tangannya sama.</p></details>
+    <details><summary>Ada masalah atau saran?</summary><p>Tulis di <a href="https://github.com/wsafaat/catatduit-app/issues">halaman Issues</a>. Jangan sertakan data keuangan pribadi.</p></details>
+  </section>
+
+  <footer>
+    <div>© CatatDuit · <a href="https://github.com/wsafaat/catatduit-app/releases">Semua rilis</a> · <a href="https://github.com/wsafaat/catatduit-app/issues">Lapor masalah</a></div>
+  </footer>
+</div>
+<script>
+(function () {
+  var meta = document.getElementById('meta');
+  fetch('https://api.github.com/repos/wsafaat/catatduit-app/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (rel) {
+      var apk = (rel.assets || []).filter(function (a) { return a.name === 'CatatDuit.apk'; })[0];
+      var parts = [rel.tag_name];
+      if (apk) parts.push((apk.size / 1048576).toFixed(0) + ' MB');
+      if (rel.published_at) parts.push(new Date(rel.published_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }));
+      meta.textContent = parts.join(' · ');
+    })
+    .catch(function () { /* tetap pakai teks bawaan */ });
+})();
+</script>
+</body>
+</html>
