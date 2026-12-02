@@ -33,7 +33,7 @@
   const video = $('#demo');
   const phone = $('.phone');
   const buttons = $$('.scenes button');
-  const SCENES = [[0, 4.9], [4.9, 9.6], [9.6, 13.5], [13.5, 16]];   // detik di demo.mp4: struk, suara, notifikasi, kartu
+  const SCENES = [[0, 8.2], [8.2, 14.7], [14.7, 20.4]];   // detik di demo.mp4: struk, suara, ringkasan
   let cur = 0, mode = 'auto', ready = false;
 
   const mark = (i) => buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
@@ -81,75 +81,5 @@
     };
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
-  }
-
-  /* ---------- 4. yang dihasilkan: indeks keluaran ---------- */
-  const names = $$('.names button'), objs = $$('.obj');
-  names.forEach((n) => n.addEventListener('click', () => {
-    const i = Number(n.dataset.i);
-    names.forEach((x, k) => x.setAttribute('aria-selected', String(k === i)));
-    objs.forEach((o) => o.classList.toggle('on', Number(o.dataset.o) === i));
-  }));
-
-  /* ---------- 5. tulis dengan kata-katamu: membaca kalimat berbahasa Indonesia ---------- */
-  const ONES = { nol: 0, satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9, sepuluh: 10, sebelas: 11 };
-  const NUMWORDS = new Set([...Object.keys(ONES), 'belas', 'puluh', 'ratus', 'ribu', 'juta', 'seratus', 'seribu', 'sejuta', 'rp', 'rupiah', 'seharga', 'sebesar', 'untuk', 'dan', 'lebih', 'kurang']);
-
-  function wordsToNumber(tokens) {
-    let total = 0, cur = 0, last = 0, seen = false;
-    for (const w of tokens) {
-      if (w in ONES) { cur += ONES[w]; last = ONES[w] < 10 ? ONES[w] : 0; seen = true; }
-      else if (w === 'belas') { cur += 10; last = 0; seen = true; }
-      else if (w === 'puluh') { cur = cur - last + (last || 1) * 10; last = 0; seen = true; }
-      else if (w === 'seratus') { cur += 100; last = 0; seen = true; }
-      else if (w === 'ratus') { cur = cur - last + (last || 1) * 100; last = 0; seen = true; }
-      else if (w === 'seribu') { total += 1000; seen = true; }
-      else if (w === 'ribu') { total += (cur || 1) * 1000; cur = 0; last = 0; seen = true; }
-      else if (w === 'sejuta') { total += 1e6; seen = true; }
-      else if (w === 'juta') { total += (cur || 1) * 1e6; cur = 0; last = 0; seen = true; }
-    }
-    return seen ? total + cur : 0;
-  }
-  function parseAmount(text) {
-    const s = text.toLowerCase();
-    let m = s.match(/(\d+(?:[.,]\d+)?)\s*(juta|jt|ribu|rb|k)\b/);
-    if (m) return Math.round(parseFloat(m[1].replace(',', '.')) * (/^(juta|jt)$/.test(m[2]) ? 1e6 : 1e3));
-    m = s.match(/\d[\d.]*/);
-    if (m) { const n = parseInt(m[0].replace(/\./g, ''), 10); if (n > 0) return n; }
-    return wordsToNumber(s.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean));
-  }
-  function parseStore(text) {
-    const words = text.toLowerCase().replace(/rp\.?\s*[\d.,]+\s*(juta|jt|ribu|rb|k)?/g, ' ').replace(/\d[\d.,]*\s*(juta|jt|ribu|rb|k)?/g, ' ').replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((w) => w && !NUMWORDS.has(w));
-    if (!words.length) return '';
-    const t = words.join(' ');
-    return t.charAt(0).toUpperCase() + t.slice(1);
-  }
-  const CAT_KEYS = {
-    'Makanan & Minuman': ['kopi', 'makan', 'minum', 'nasi', 'ayam', 'teh', 'roti', 'bakso', 'soto', 'warung', 'jajan', 'sarapan', 'es', 'kue', 'mie', 'sate', 'boba'],
-    Transportasi: ['bensin', 'ojek', 'grab', 'gojek', 'parkir', 'tol', 'bus', 'krl', 'kereta', 'angkot', 'taksi', 'bbm'],
-    Belanja: ['beli', 'belanja', 'baju', 'sepatu', 'tas', 'toko', 'kaos', 'celana'],
-    Tagihan: ['listrik', 'pulsa', 'internet', 'wifi', 'air', 'token', 'tagihan', 'cicilan', 'kos', 'sewa'],
-    Hiburan: ['film', 'bioskop', 'game', 'spotify', 'netflix', 'nonton', 'konser', 'wisata'],
-    Kesehatan: ['obat', 'dokter', 'apotek', 'vitamin', 'klinik'],
-  };
-  const guess = (text) => {
-    const s = ` ${text.toLowerCase().replace(/[^a-z\s]/g, ' ')} `;
-    for (const [name, keys] of Object.entries(CAT_KEYS)) if (keys.some((k) => s.includes(` ${k} `))) return name;
-    return 'Lainnya';
-  };
-  const rupiah = (n) => 'Rp' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-
-  const input = $('#try');
-  if (input) {
-    const num = $('#t-num'), store = $('#t-store'), cat = $('#t-cat');
-    const run = () => {
-      const text = input.value.trim();
-      const amount = text ? parseAmount(text) : 0;
-      num.textContent = amount ? rupiah(amount) : 'Rp0';
-      store.textContent = parseStore(text) || (text ? 'Tanpa nama toko' : 'Tulis pengeluaranmu');
-      cat.textContent = amount ? guess(text) : 'Nominal belum terbaca';
-    };
-    input.addEventListener('input', run);
-    run();
   }
 })();

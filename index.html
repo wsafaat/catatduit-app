@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>primpn — Catat pengeluaran lewat foto struk, suara, atau notifikasi</title>
-<meta name="description" content="primpn mencatat pengeluaranmu dari foto struk, suara, atau notifikasi pembayaran. Berjalan lokal di HP: tidak ada data dikirim ke server mana pun, kecuali cadangan Google Drive pilihanmu. Unduh APK Android resmi di sini." />
+<title>primpn — Catat pengeluaran tanpa ribet</title>
+<meta name="description" content="primpn mencatat pengeluaranmu dari foto struk, suara, atau notifikasi pembayaran. Data tersimpan di HP. Unduh APK Android resmi." />
 <meta property="og:title" content="primpn — Catat pengeluaran tanpa ribet" />
 <meta property="og:description" content="Berjalan lokal di HP. Tidak ada data dikirim ke server mana pun, kecuali cadangan Google Drive pilihanmu." />
 <meta property="og:type" content="website" />
@@ -24,50 +24,37 @@
 <div class="split">
   <div class="left">
     <header class="bar">
-      <a class="link" href="#fitur">Cara mencatat</a>
+      <a class="link" href="#fitur">Fitur</a>
       <a class="wm" href="#atas" aria-label="primpn, kembali ke atas"><img src="assets/wordmark-ink.svg" alt="primpn" width="120" height="38" /></a>
       <a class="link" href="#pasang">Cara memasang</a>
     </header>
 
     <section class="hero" id="atas" aria-labelledby="judul">
       <h1 id="judul">Catat tanpa ribet.</h1>
-      <p class="lead">primpn mencatat pengeluaranmu dari foto struk, suara, dan notifikasi pembayaran. Berjalan lokal di HP, tanpa kirim data ke server mana pun kecuali cadangan Drive pilihanmu.</p>
+      <p class="lead">Foto struk, ucapkan, atau tulis. Datamu tetap di HP.</p>
       <a class="btn dl" href="https://github.com/wsafaat/catatduit-app/releases/latest">Unduh untuk Android</a>
       <p class="meta" id="meta">APK resmi dari GitHub Releases · Android 7.0 atau lebih baru</p>
     </section>
 
-    <section class="rows" id="fitur" aria-labelledby="h-fitur">
-      <h2 id="h-fitur" class="rows-title">Empat cara mencatat</h2>
+    <section class="rows" id="fitur" aria-label="Fitur">
       <article class="row" data-scene="0">
         <h3>Foto struk</h3>
-        <p>Arahkan kamera ke struk. Toko, tanggal, dan total terbaca otomatis, langsung di HP-mu.</p>
-        <p>Struk panjang? Foto beberapa bagian dari atas ke bawah, primpn menyambungnya. Salah baca? Ubah nominalnya sebelum menyimpan.</p>
+        <p>Toko, tanggal, dan total terbaca otomatis. Salah baca? Ubah sebelum menyimpan.</p>
       </article>
       <article class="row" data-scene="1">
-        <h3>Bicara saja</h3>
-        <p>Ucapkan “kopi dua belas ribu”. Nominal dan kategorinya langsung terisi, kamu tinggal memeriksa.</p>
-        <p>Rekaman suara tidak pernah disimpan. Sedang tidak bisa bicara? Tulis sendiri kapan saja.</p>
+        <h3>Bicara atau tulis</h3>
+        <p>Ucapkan “kopi dua belas ribu”. Nominal dan kategori langsung terisi.</p>
       </article>
       <article class="row" data-scene="2">
-        <h3>Dari notifikasi</h3>
-        <p>Pembayaran dari dompet digital dan m-banking disiapkan jadi catatan. Tidak ada yang tersimpan sebelum kamu mengonfirmasi.</p>
-        <p>Hanya aplikasi pembayaran yang dibaca; kode OTP dan promo diabaikan. Fitur ini opsional dan bisa dicabut kapan saja.</p>
-      </article>
-      <article class="row" data-scene="3">
-        <h3>Tulis dengan kata-katamu</h3>
-        <p>Cobalah sekarang. Ketik pengeluaran seperti kamu mengucapkannya, dan lihat primpn membacanya.</p>
-        <div class="try" data-ui>
-          <label class="sr-only" for="try">Ketik pengeluaran, misalnya kopi dua belas ribu</label>
-          <input id="try" type="text" value="kopi dua belas ribu" autocomplete="off" />
-          <p class="result" id="t-out" aria-live="polite"><b id="t-num">Rp12.000</b><span id="t-store">Kopi</span><span id="t-cat">Makanan &amp; Minuman</span></p>
-        </div>
+        <h3>Ringkasan bulanan</h3>
+        <p>Total, budget, dan kategori dalam satu kartu yang bisa kamu bagikan atau simpan sebagai PDF.</p>
       </article>
     </section>
   </div>
 
-  <aside class="stage" aria-label="Ilustrasi alur pemakaian primpn">
+  <aside class="stage" aria-label="Rekaman layar app primpn">
     <div class="phone">
-      <video id="demo" muted loop playsinline preload="metadata" poster="assets/demo-poster.jpg" aria-label="Ilustrasi pemakaian primpn: struk difoto lalu terbaca, kalimat suara menjadi catatan, notifikasi pembayaran dikonfirmasi, lalu kartu bulanan Pitik tampil di Beranda">
+      <video id="demo" muted loop playsinline preload="metadata" poster="assets/demo-poster.jpg" aria-label="Rekaman layar app primpn: struk dipilih dari galeri dan terbaca, kalimat ditulis menjadi catatan, lalu ringkasan bulanan tampil di Beranda">
         <source src="assets/demo.mp4" type="video/mp4" />
         <source src="assets/demo.webm" type="video/webm" />
       </video>
@@ -75,136 +62,34 @@
     <div class="scenes" role="group" aria-label="Pilih adegan">
       <button type="button" data-i="0" aria-pressed="true">Foto struk</button>
       <button type="button" data-i="1" aria-pressed="false">Suara</button>
-      <button type="button" data-i="2" aria-pressed="false">Notifikasi</button>
-      <button type="button" data-i="3" aria-pressed="false">Kartu bulanan</button>
+      <button type="button" data-i="2" aria-pressed="false">Ringkasan</button>
     </div>
   </aside>
 </div>
 
 <main>
-  <!-- ===== Yang dihasilkan: indeks keluaran, lembar hidup ===== -->
-  <section class="output" id="hasil" aria-labelledby="h-hasil">
-    <div class="g">
-      <h2 id="h-hasil" class="h-col rv">Yang dihasilkan primpn</h2>
-      <div class="names rv" role="tablist" aria-label="Pilih hasil">
-        <button role="tab" aria-selected="true" data-i="0">Kartu bulanan</button>
-        <button role="tab" aria-selected="false" data-i="1">Laporan PDF</button>
-        <button role="tab" aria-selected="false" data-i="2">Teks bagikan</button>
-      </div>
-      <div class="plate" data-ui>
-        <div class="obj on" data-o="0">
-          <img src="assets/cards/sisaTabung.webp" width="640" height="800" alt="Kartu bulanan: Sisa bisa ditabung. 41% budget terpakai." />
-        </div>
-        <div class="obj" data-o="1">
-          <div class="sheet-pdf">
-            <img src="assets/wordmark-ink.svg" alt="primpn" width="86" height="27" />
-            <h4>Desember 2026</h4>
-            <p class="total">Rp1.230.000</p>
-            <p class="mut">24 transaksi · Turun 14% dibanding periode yang sama bulan lalu</p>
-            <p class="mut">Budget Rp3.000.000 · terpakai 41%</p>
-            <h5>Per kategori</h5>
-            <table>
-              <tr><td>Makanan &amp; Minuman</td><td>Rp525.000</td><td>43%</td></tr>
-              <tr><td>Transportasi</td><td>Rp280.000</td><td>23%</td></tr>
-              <tr><td>Belanja</td><td>Rp210.000</td><td>17%</td></tr>
-              <tr><td>Tagihan</td><td>Rp150.000</td><td>12%</td></tr>
-              <tr><td>Hiburan</td><td>Rp65.000</td><td>5%</td></tr>
-            </table>
-            <h5>Rincian</h5>
-            <p class="day">Selasa, 2 Desember 2026 <span>· Rp85.500</span></p>
-            <table>
-              <tr><td>Kopi Senja<small>Makanan &amp; Minuman</small></td><td>Rp48.500</td></tr>
-              <tr><td>Warung Bu Ayu<small>Makanan &amp; Minuman</small></td><td>Rp25.000</td></tr>
-              <tr><td>Kopi<small>Makanan &amp; Minuman</small></td><td>Rp12.000</td></tr>
-            </table>
-            <p class="mut">…dan 21 transaksi lainnya</p>
-          </div>
-        </div>
-        <div class="obj" data-o="2">
-          <div class="sheet-msg">
-<b>primpn — Desember 2026</b>
-
-Total pengeluaran
-<b>Rp1.230.000</b> dari 24 transaksi
-Turun 14% dibanding periode yang sama bulan lalu
-
-Budget Rp3.000.000 · terpakai 41% · sisa Rp1.770.000
-
-<b>Per kategori</b>
-• Makanan &amp; Minuman: Rp525.000 (43%)
-• Transportasi: Rp280.000 (23%)
-• Belanja: Rp210.000 (17%)
-• Tagihan: Rp150.000 (12%)
-• Hiburan: Rp65.000 (5%)
-
-<i>Dicatat dengan primpn</i></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Privasi: daftar teks biasa ===== -->
-  <section class="proof" id="privasi" aria-labelledby="h-privasi">
-    <div class="g">
-      <h2 id="h-privasi" class="h-col rv">Tanpa akun, tanpa iklan</h2>
-      <img class="pitik-col rv" src="assets/pitik/hati.webp" width="144" height="144" alt="Pitik mendekap koin erat-erat" loading="lazy" />
-      <div class="body">
-        <p class="statement rv">primpn berjalan lokal di HP-mu dan tidak mengirim data ke server mana pun, kecuali cadangan Google Drive yang kamu pilih sendiri.</p>
-        <p class="note rv">Satu catatan: fitur suara memakai layanan pengenalan suara bawaan Android. Itu bagian dari sistem HP-mu, bukan dikirim oleh primpn.</p>
-        <dl class="perm">
-          <div class="rv"><dt>Kamera</dt><dd>Memotret struk. Teksnya dibaca di HP, tidak keluar dari HP. Bisa dimatikan di pengaturan Android.</dd></div>
-          <div class="rv"><dt>Mikrofon</dt><dd>Mendengar kalimat seperti “kopi dua belas ribu”. Layanan suara Android yang memprosesnya, bisa lewat servernya. primpn tidak menyimpan rekaman. Bisa dimatikan; tulis atau foto struk saja.</dd></div>
-          <div class="rv"><dt>Notifikasi</dt><dd>Menyiapkan catatan dari aplikasi pembayaran. Opsional. Data mentah dibuang setelah diproses, dan bisa dicabut kapan saja.</dd></div>
-          <div class="rv"><dt>Galeri</dt><dd>Menyimpan kartu dan laporan atas perintahmu. Hanya menulis, tidak membaca foto-fotomu.</dd></div>
-          <div class="rv"><dt>Internet</dt><dd>Hanya untuk cadangan Google Drive yang kamu pilih sendiri. Berkasnya ke Drive-mu, tidak ke server kami. Tidak mencadangkan berarti tidak ada yang dikirim.</dd></div>
-        </dl>
-        <p class="more rv">Rincian lengkapnya ada di <a href="privacy.html">kebijakan privasi</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Memasang: kolom baca ===== -->
   <section class="install" id="pasang" aria-labelledby="h-pasang">
     <div class="g">
       <h2 id="h-pasang" class="h-col rv">Pasang dalam dua menit</h2>
-      <img class="pitik-col rv" src="assets/pitik/lari.webp" width="144" height="144" alt="Pitik berlari membawa bendera finis" loading="lazy" />
-      <div class="body run">
-        <p class="rv"><b>Pertama, unduh berkasnya.</b> Android meminta izin sekali untuk memasang berkas APK, dan itu normal. Ketuk Unduh untuk Android. Jika Chrome bertanya, pilih Unduh saja.</p>
-        <p class="rv"><a class="btn dl" href="https://github.com/wsafaat/catatduit-app/releases/latest">Unduh untuk Android</a></p>
-        <p class="rv"><b>Lalu, buka berkas dan izinkan pemasangan.</b> Di Android 8 atau lebih baru, ketuk Setelan, nyalakan Izinkan dari sumber ini, kembali, lalu ketuk Pasang. Di Android 7: Pengaturan → Keamanan → Sumber tidak dikenal.</p>
-        <p class="rv"><b>Jika Play Protect bertanya,</b> pilih Detail lainnya, lalu Tetap pasang. Ini muncul karena primpn belum ada di Play Store, dan sidik jarinya bisa kamu cocokkan di <a href="#asli">tanya jawab</a>.</p>
-        <p class="rv"><b>Terakhir, buka dan mulai.</b> Izin kamera dan mikrofon baru diminta saat kamu memakai foto struk atau suara. Seluruhnya sekitar dua menit.</p>
-        <p class="rv"><b>Sebelumnya memakai CatatDuit?</b> Pasang saja di atasnya. Catatan dan budget-mu tetap ada; hanya nama dan ikonnya yang berubah.</p>
-      </div>
+      <ol class="body steps">
+        <li class="rv"><b>Unduh APK.</b> Jika Chrome bertanya, pilih Unduh saja.</li>
+        <li class="rv"><b>Buka berkasnya</b>, nyalakan Izinkan dari sumber ini, lalu ketuk Pasang. Android 7: Pengaturan → Keamanan → Sumber tidak dikenal.</li>
+        <li class="rv"><b>Play Protect bertanya?</b> Pilih Detail lainnya, lalu Tetap pasang.</li>
+        <li class="rv step-cta"><a class="btn dl" href="https://github.com/wsafaat/catatduit-app/releases/latest">Unduh untuk Android</a><span>Sebelumnya memakai CatatDuit? Pasang saja di atasnya, datamu tetap ada.</span></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ===== Tanya jawab: teks bacaan ===== -->
   <section class="faq" id="faq" aria-labelledby="h-faq">
     <div class="g">
       <h2 id="h-faq" class="h-col rv">Tanya jawab</h2>
-      <img class="pitik-col rv" src="assets/pitik/cermat.webp" width="144" height="144" alt="Pitik memeriksa dengan kaca pembesar" loading="lazy" />
       <div class="cols">
-        <p class="rv"><b>Kenapa muncul peringatan saat memasang?</b> Android dan Play Protect memberi peringatan untuk setiap aplikasi di luar Play Store, apa pun isinya. Pilih Detail lainnya, lalu Tetap pasang.</p>
-        <p class="rv" id="asli"><b>Bagaimana memastikan unduhan asli?</b> Unduh hanya dari halaman ini atau dari <a href="https://github.com/wsafaat/catatduit-app/releases">GitHub Releases</a> resmi. Sidik jari tanda tangan (SHA-256): <code>35:41:6F:F4:1E:77:75:0C:3A:C5:37:0F:0E:A1:A7:DE:B8:BF:05:81:56:99:2B:7F:0A:65:B0:FF:50:5C:21:1F</code>. Checksum APK ada di <code>SHA256SUMS.txt</code>; cocokkan dengan <code>sha256sum primpn.apk</code> (Linux, Mac) atau <code>certutil -hashfile primpn.apk SHA256</code> (Windows). Nama paket tetap <code>id.catatduit.app</code> agar pengguna CatatDuit bisa memperbarui tanpa kehilangan data.</p>
-        <p class="rv"><b>Muncul “Aplikasi tidak terpasang”?</b> Periksa ruang penyimpanan. Bila ada versi lain bertanda tangan berbeda, cadangkan data di Profil → Data dan cadangan, copot versi itu, lalu pasang ulang. Tombol Pasang abu-abu? Matikan aplikasi yang menampilkan layar di atas aplikasi lain (pengatur kecerahan, perekam layar), lalu coba lagi. Di Xiaomi, Oppo, dan Vivo, pilih Lanjutkan pada pemindaian keamanan.</p>
-        <p class="rv"><b>Catat dari notifikasi tidak menyala?</b> Android membatasi fitur ini untuk aplikasi di luar Play Store, jadi perlu tiga langkah: (1) Info aplikasi primpn → ⋮ → Izinkan setelan terbatas (Android 13+). (2) Nyalakan Akses notifikasi untuk primpn. (3) Buka primpn dan ketuk Periksa lagi. Xiaomi, Redmi, POCO: nyalakan Mulai otomatis dan atur penghemat baterai ke Tanpa batasan. Oppo, Realme, Vivo: izinkan Peluncuran otomatis dan baterai Tanpa batasan. Samsung: keluarkan primpn dari daftar Aplikasi tidur.</p>
-        <p class="rv"><b>Bagaimana memperbarui?</b> Unduh APK terbaru dari halaman ini dan pasang di atas yang lama. Data tetap ada selama tanda tangannya sama.</p>
-        <p class="rv"><b>Apakah ada untuk iPhone?</b> Belum. Saat ini primpn hanya tersedia untuk Android.</p>
-        <p class="rv"><b>Kenapa tidak ada di Play Store?</b> Belum tersedia di sana. Untuk saat ini primpn dibagikan lewat GitHub Releases, dan setiap rilis resmi bertanda tangan sama.</p>
-        <p class="rv"><b>Ada masalah atau saran?</b> Tulis di <a href="https://github.com/wsafaat/catatduit-app/issues">halaman Issues</a> dengan merek HP dan versi Android-mu. Jangan sertakan data keuangan pribadi.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Ajakan: satu kalimat, satu tindakan ===== -->
-  <section class="cta" id="mulai" aria-labelledby="h-mulai">
-    <div class="g">
-      <h2 id="h-mulai" class="h-col rv">Mulai</h2>
-      <img class="cta-pitik rv" src="assets/pitik/salam.webp" width="200" height="200" alt="Pitik melambai" loading="lazy" />
-      <div class="body">
-        <p class="sentence rv">Unduh primpn untuk Android, lalu catat pengeluaran pertamamu hari ini.</p>
-        <p class="rv"><a class="btn dl" href="https://github.com/wsafaat/catatduit-app/releases/latest">Unduh untuk Android</a> <a class="alt" href="#pasang">Lihat cara memasang</a></p>
+        <p class="rv"><b>Kenapa ada peringatan saat memasang?</b> Android memberi peringatan untuk semua aplikasi di luar Play Store. primpn belum ada di sana.</p>
+        <p class="rv" id="asli"><b>Bagaimana memastikan unduhan asli?</b> Unduh hanya dari halaman ini atau <a href="https://github.com/wsafaat/catatduit-app/releases">GitHub Releases</a>. Sidik jari tanda tangan (SHA-256): <code>35:41:6F:F4:1E:77:75:0C:3A:C5:37:0F:0E:A1:A7:DE:B8:BF:05:81:56:99:2B:7F:0A:65:B0:FF:50:5C:21:1F</code></p>
+        <p class="rv"><b>Data saya dikirim ke mana?</b> Tidak ke mana-mana. Semua tersimpan di HP; hanya cadangan Google Drive pilihanmu yang keluar. Rinciannya di <a href="privacy.html">kebijakan privasi</a>.</p>
+        <p class="rv"><b>Catat dari notifikasi?</b> Opsional. Android membatasinya untuk aplikasi di luar Play Store: Info aplikasi primpn → ⋮ → Izinkan setelan terbatas, lalu nyalakan Akses notifikasi.</p>
+        <p class="rv"><b>Gagal memasang?</b> Periksa ruang penyimpanan, dan matikan aplikasi yang menampilkan layar di atas aplikasi lain (pengatur kecerahan, perekam layar).</p>
+        <p class="rv"><b>Untuk iPhone?</b> Belum. Saat ini hanya Android.</p>
       </div>
     </div>
   </section>
@@ -212,7 +97,7 @@ Budget Rp3.000.000 · terpakai 41% · sisa Rp1.770.000
 
 <footer class="line">
   <span>primpn · pencatat pengeluaran untuk Android</span>
-  <nav aria-label="Tautan"><a class="dl" href="https://github.com/wsafaat/catatduit-app/releases/latest">Unduh</a><a href="privacy.html">Privasi</a><a href="#faq">Tanya jawab</a><a href="https://github.com/wsafaat/catatduit-app/issues">Lapor masalah</a></nav>
+  <nav aria-label="Tautan"><a class="dl" href="https://github.com/wsafaat/catatduit-app/releases/latest">Unduh</a><a href="privacy.html">Privasi</a><a href="https://github.com/wsafaat/catatduit-app/issues">Lapor masalah</a></nav>
   <span>© 2026 · Font Inter, SIL OFL 1.1</span>
 </footer>
 
