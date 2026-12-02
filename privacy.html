@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kebijakan privasi primpn</title>
+<meta name="description" content="Kebijakan privasi primpn: data catatan keuanganmu tersimpan di HP, tanpa akun, tanpa iklan, tanpa pelacak." />
+<link rel="icon" href="assets/favicon.png" />
+<style>
+  :root { --cobalt:#1D5FD6; --deep:#123F9A; --ink:#1B1D1F; --muted:#5C6064; --ground:#F3F5F7; --soft:#DCF1FF; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ink); background: var(--ground); line-height: 1.65; }
+  a { color: var(--cobalt); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 56px; }
+  header.top { padding: 18px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; border-radius: 12px; }
+  .brand img.wm { width: auto; height: 34px; border-radius: 0; }
+  h1 { font-size: clamp(28px, 6vw, 40px); letter-spacing: -1px; line-height: 1.1; margin: 18px 0 6px; }
+  .date { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+  .lead { background: var(--soft); border-radius: 16px; padding: 16px 18px; color: #0A3A80; font-size: 17px; margin-bottom: 8px; }
+  h2 { font-size: 21px; letter-spacing: -.3px; margin: 30px 0 8px; }
+  p, li { color: #34383C; font-size: 16px; }
+  p + p { margin-top: 10px; }
+  ul { padding-left: 22px; margin-top: 6px; }
+  li { margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 18px rgba(11,42,102,.07); font-size: 15px; margin-top: 8px; }
+  td { padding: 12px 14px; border-bottom: 1px solid #EEF1F4; vertical-align: top; }
+  td:first-child { font-weight: 600; width: 34%; }
+  tr:last-child td { border-bottom: 0; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="./"><img src="assets/app-icon.png" alt="" /><img class="wm" src="assets/wordmark.png" alt="primpn" /></a></header>
+
+  <h1>Kebijakan privasi</h1>
+  <p class="date">Berlaku sejak 2 Desember 2026</p>
+
+  <p class="lead">Catatan keuanganmu tinggal di HP-mu. primpn tidak punya akun, tidak punya server penampung data, tidak memasang iklan, dan tidak memakai pelacak.</p>
+
+  <h2>1. Siapa kami</h2>
+  <p>primpn adalah aplikasi pencatat pengeluaran bulanan untuk Android, dibagikan lewat <a href="https://github.com/wsafaat/catatduit-app/releases">GitHub Releases</a>. Pengelolanya adalah pemilik repositori <a href="https://github.com/wsafaat/catatduit-app">wsafaat/catatduit-app</a>. Nama lama aplikasi ini adalah CatatDuit.</p>
+
+  <h2>2. Data yang kami terima</h2>
+  <p><b>Tidak ada.</b> primpn tidak mengirim transaksi, budget, foto, atau data pribadi apa pun ke server milik kami, karena kami tidak punya server untuk itu. Semua data disimpan di penyimpanan aplikasi pada HP-mu.</p>
+
+  <h2>3. Data yang tersimpan di HP-mu</h2>
+  <ul>
+    <li>Transaksi (tanggal, toko, kategori, nominal, catatan) dan target budget.</li>
+    <li>Foto struk, hanya bila kamu menyimpannya bersama sebuah transaksi.</li>
+    <li>Pengaturan tampilan dan kebiasaan kecil, misalnya apakah nominal disamarkan di kartu.</li>
+  </ul>
+  <p>Menghapus data aplikasi atau mencopot aplikasi akan menghapus semua data ini. Cadangan yang kamu simpan sendiri tidak ikut terhapus.</p>
+
+  <h2>4. Izin yang diminta dan kegunaannya</h2>
+  <table>
+    <tr><td>Kamera</td><td>Memotret struk. Teks struk dibaca di HP (OCR di perangkat).</td></tr>
+    <tr><td>Mikrofon</td><td>Mendengar kalimat seperti "kopi dua belas ribu" untuk dijadikan catatan. Lihat bagian 5 tentang layanan suara Android. primpn tidak menyimpan rekaman suara.</td></tr>
+    <tr><td>Galeri (menulis)</td><td>Menyimpan kartu atau laporan ke galeri atas perintahmu. primpn tidak membaca foto-fotomu yang lain.</td></tr>
+    <tr><td>Akses notifikasi (opsional)</td><td>Hanya jika kamu menyalakannya. Membaca notifikasi dari aplikasi pembayaran dan m-banking yang ada di daftar putih untuk disiapkan sebagai catatan. Notifikasi lain, kode OTP, dan promo diabaikan. Data mentah dibuang begitu diproses, dan tidak ada yang tersimpan sebelum kamu mengonfirmasi. Bisa dicabut kapan saja di pengaturan Android.</td></tr>
+    <tr><td>Internet</td><td>Hanya dipakai bila kamu memilih cadangan ke Google Drive (bagian 6). Tanpa itu, aplikasi bekerja tanpa jaringan.</td></tr>
+  </table>
+
+  <h2>5. Layanan suara Android</h2>
+  <p>Pengubahan ucapan menjadi teks dilakukan oleh layanan pengenalan suara bawaan Android (umumnya dari Google), bukan oleh primpn. Bergantung pada HP dan pengaturannya, layanan itu bisa memproses suara di perangkat atau mengirimnya ke server penyedia layanan. Hal itu diatur oleh kebijakan privasi penyedia tersebut. primpn hanya menerima teks hasilnya dan tidak menyimpan rekaman. Kamu bisa mencatat tanpa suara: foto struk atau isi manual.</p>
+
+  <h2>6. Cadangan ke Google Drive (opsional)</h2>
+  <ul>
+    <li>Hanya aktif jika kamu masuk dengan akun Google dan menekan tombol unggah.</li>
+    <li>primpn meminta akses <code>drive.file</code>: hanya untuk berkas yang dibuat aplikasi ini sendiri. primpn tidak dapat melihat atau mengubah berkas Drive-mu yang lain.</li>
+    <li>Berkas cadangan (JSON berisi transaksi dan target budget) dibuat di Drive milikmu. Foto struk tidak ikut.</li>
+    <li>Token akses hanya disimpan di memori dan hilang saat aplikasi ditutup. Kami tidak menerima salinan apa pun.</li>
+    <li>Untuk mencabut akses: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Berkas cadangan yang sudah ada di Drive bisa kamu hapus sendiri dari sana.</li>
+  </ul>
+  <p>Penggunaan informasi yang diterima dari API Google oleh primpn mengikuti <a href="https://developers.google.com/terms/api-services-user-data-policy">Kebijakan Data Pengguna Layanan API Google</a>, termasuk persyaratan Penggunaan Terbatas.</p>
+
+  <h2>7. Berbagi</h2>
+  <p>Kartu, laporan, dan cadangan hanya keluar dari HP-mu ketika kamu sendiri memilih membagikannya lewat menu bagikan Android. Kartu bulanan dibuat tanpa nominal secara bawaan, dan kamu bisa memilih menampilkannya.</p>
+
+  <h2>8. Iklan dan pelacak</h2>
+  <p>Tidak ada iklan, tidak ada analitik, dan tidak ada pustaka pelacak di dalam aplikasi.</p>
+
+  <h2>9. Anak-anak</h2>
+  <p>primpn tidak ditujukan khusus untuk anak-anak dan tidak mengumpulkan data pribadi dari siapa pun.</p>
+
+  <h2>10. Perubahan kebijakan</h2>
+  <p>Bila ada perubahan, halaman ini diperbarui dan tanggal berlaku di atas ikut berubah.</p>
+
+  <h2>11. Pertanyaan</h2>
+  <p>Tulis di <a href="https://github.com/wsafaat/catatduit-app/issues">halaman Issues</a>. Jangan menyertakan data keuangan pribadi.</p>
+
+  <footer><a href="./">Kembali ke halaman unduhan</a></footer>
+</div>
+</body>
+</html>
