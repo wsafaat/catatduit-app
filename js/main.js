@@ -4,14 +4,13 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = () => matchMedia('(min-width: 901px)').matches;
 
-  /* ---------- 1. gerak masuk: judul, teks, lalu gambar, bertahap ---------- */
+  /* ---------- 1. gerak masuk, pelan ---------- */
   const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px 45% 0px' })
+    ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px 40% 0px' })
     : null;
-  $$('.rv').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
-  // baris struk: masuk satu per satu
-  $$('.slip li').forEach((li, i) => { li.classList.add('rv'); li.style.setProperty('--d', `${180 + i * 90}ms`); io && io.observe(li); });
+  $$('.rv').forEach((el, i) => { el.style.setProperty('--d', `${(i % 4) * 70}ms`); io ? io.observe(el) : el.classList.add('in'); });
 
   /* ---------- 2. tautan unduh: selalu menunjuk APK rilis terbaru ---------- */
   const meta = $('#meta');
@@ -30,29 +29,69 @@
     })
     .catch(() => { /* tetap memakai tautan ke halaman Releases */ });
 
-  /* ---------- 3. kartu bulanan ---------- */
-  const CARDS = [
-    { src: 'assets/cards/sisaTabung.webp', alt: 'Kartu bulanan: Sisa bisa ditabung. 41% budget terpakai.', note: 'Budget masih lega, Pitik menyisihkan koin.' },
-    { src: 'assets/cards/rekor.webp', alt: 'Kartu bulanan: Pencatat andalan. 64 transaksi tercatat.', note: 'Banyak yang dicatat, Pitik membawa piala.' },
-    { src: 'assets/cards/hati.webp', alt: 'Kartu bulanan: Timbang sebelum belanja. 91% budget terpakai.', note: 'Sisa budget menipis, Pitik menimbang dengan tenang.' },
-    { src: 'assets/cards/lewatBanyak.webp', alt: 'Kartu bulanan: Hujan sebentar, berteduh. 138% budget terpakai.', note: 'Budget terlewat, Pitik menemanimu berteduh. Tanpa menyalahkan.' },
-  ];
-  const img = $('#plate-img'), note = $('#plate-note'), tabs = $$('.tabs [role=tab]');
-  let cur = 0, busy = false;
-  CARDS.forEach((c) => { const i = new Image(); i.src = c.src; });
-  function show(i) {
-    i = (i + CARDS.length) % CARDS.length;
-    if (!img || i === cur || busy) return;
-    busy = true; cur = i;
-    tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
-    const swap = () => { img.src = CARDS[i].src; img.alt = CARDS[i].alt; if (note) note.textContent = CARDS[i].note; img.classList.remove('swap'); busy = false; };
-    if (reduce) swap(); else { img.classList.add('swap'); setTimeout(swap, 220); }
-  }
-  tabs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.i))));
-  $('#prev') && $('#prev').addEventListener('click', () => show(cur - 1));
-  $('#next') && $('#next').addEventListener('click', () => show(cur + 1));
+  /* ---------- 3. telepon demo: adegan mengikuti bagian yang sedang dibaca ---------- */
+  const video = $('#demo');
+  const phone = $('.phone');
+  const buttons = $$('.scenes button');
+  const SCENES = [[0, 4.9], [4.9, 9.6], [9.6, 13.5], [13.5, 16]];   // detik di demo.mp4: struk, suara, notifikasi, kartu
+  let cur = 0, mode = 'auto', ready = false;
 
-  /* ---------- 4. coba mencatat: membaca kalimat berbahasa Indonesia ---------- */
+  const mark = (i) => buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  const seekTo = (i) => { if (ready) video.currentTime = SCENES[i][0] + (reduce ? 0.9 : 0.05); };
+  function goto(i, locked) {
+    if (i === cur && mode === (locked ? 'scene' : mode)) { if (locked) mode = 'scene'; return; }
+    cur = i; if (locked) mode = 'scene';
+    mark(i);
+    if (reduce || !ready) { seekTo(i); return; }
+    phone.classList.add('dip');
+    setTimeout(() => { seekTo(i); phone.classList.remove('dip'); video.play().catch(() => {}); }, 260);
+  }
+  if (video) {
+    video.addEventListener('loadedmetadata', () => { ready = true; });
+    video.addEventListener('timeupdate', () => {
+      const t = video.currentTime;
+      if (mode === 'scene') { if (t >= SCENES[cur][1] - 0.05) video.currentTime = SCENES[cur][0] + 0.05; return; }
+      const i = SCENES.findIndex(([a, b]) => t >= a && t < b);
+      if (i >= 0 && i !== cur) { cur = i; mark(i); }
+    });
+    buttons.forEach((b) => b.addEventListener('click', () => goto(Number(b.dataset.i), true)));
+
+    // memutar hanya saat terlihat; diam bila gerak dikurangi
+    if (reduce) { video.removeAttribute('autoplay'); video.pause(); }
+    else if (io) {
+      new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }), { threshold: 0.2 }).observe(video);
+    } else video.play().catch(() => {});
+
+    // di layar lebar, baris yang paling dekat tengah layar menentukan adegan
+    const rows = $$('.row');
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!wide() || !rows.length) return;
+        const mid = innerHeight * 0.5;
+        const first = rows[0].getBoundingClientRect();
+        if (first.top > mid) { if (mode === 'scene') { mode = 'auto'; } return; }   // masih di hero: putar semua adegan
+        let best = 0, bd = 1e9;
+        rows.forEach((r, i) => { const b = r.getBoundingClientRect(); const d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } });
+        const sc = Number(rows[best].dataset.scene);
+        if (mode !== 'scene' || sc !== cur) { mode = 'scene'; if (sc !== cur) goto(sc, true); }
+      });
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+  }
+
+  /* ---------- 4. yang dihasilkan: indeks keluaran ---------- */
+  const names = $$('.names button'), objs = $$('.obj');
+  names.forEach((n) => n.addEventListener('click', () => {
+    const i = Number(n.dataset.i);
+    names.forEach((x, k) => x.setAttribute('aria-selected', String(k === i)));
+    objs.forEach((o) => o.classList.toggle('on', Number(o.dataset.o) === i));
+  }));
+
+  /* ---------- 5. tulis dengan kata-katamu: membaca kalimat berbahasa Indonesia ---------- */
   const ONES = { nol: 0, satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9, sepuluh: 10, sebelas: 11 };
   const NUMWORDS = new Set([...Object.keys(ONES), 'belas', 'puluh', 'ratus', 'ribu', 'juta', 'seratus', 'seribu', 'sejuta', 'rp', 'rupiah', 'seharga', 'sebesar', 'untuk', 'dan', 'lebih', 'kurang']);
 
@@ -71,72 +110,46 @@
     }
     return seen ? total + cur : 0;
   }
-
   function parseAmount(text) {
     const s = text.toLowerCase();
-    // angka dengan satuan: "12rb", "1,5 juta", "35 ribu", "12k"
     let m = s.match(/(\d+(?:[.,]\d+)?)\s*(juta|jt|ribu|rb|k)\b/);
-    if (m) {
-      const n = parseFloat(m[1].replace(',', '.'));
-      return Math.round(n * (/^(juta|jt)$/.test(m[2]) ? 1e6 : 1e3));
-    }
-    // angka biasa: "12.000", "48500"
+    if (m) return Math.round(parseFloat(m[1].replace(',', '.')) * (/^(juta|jt)$/.test(m[2]) ? 1e6 : 1e3));
     m = s.match(/\d[\d.]*/);
-    if (m) {
-      const n = parseInt(m[0].replace(/\./g, ''), 10);
-      if (n > 0) return n;
-    }
+    if (m) { const n = parseInt(m[0].replace(/\./g, ''), 10); if (n > 0) return n; }
     return wordsToNumber(s.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean));
   }
-
   function parseStore(text) {
     const words = text.toLowerCase().replace(/rp\.?\s*[\d.,]+\s*(juta|jt|ribu|rb|k)?/g, ' ').replace(/\d[\d.,]*\s*(juta|jt|ribu|rb|k)?/g, ' ').replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((w) => w && !NUMWORDS.has(w));
     if (!words.length) return '';
     const t = words.join(' ');
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
-
   const CAT_KEYS = {
-    'food-drink': ['kopi', 'makan', 'minum', 'nasi', 'ayam', 'teh', 'roti', 'bakso', 'soto', 'warung', 'jajan', 'sarapan', 'es', 'kue', 'mie', 'sate', 'boba'],
-    transport: ['bensin', 'ojek', 'grab', 'gojek', 'parkir', 'tol', 'bus', 'krl', 'kereta', 'angkot', 'taksi', 'bbm'],
-    shopping: ['beli', 'belanja', 'baju', 'sepatu', 'tas', 'toko', 'kaos', 'celana'],
-    bills: ['listrik', 'pulsa', 'internet', 'wifi', 'air', 'token', 'tagihan', 'cicilan', 'kos', 'sewa'],
-    entertainment: ['film', 'bioskop', 'game', 'spotify', 'netflix', 'nonton', 'konser', 'wisata'],
-    health: ['obat', 'dokter', 'apotek', 'vitamin', 'klinik', 'rumah sakit'],
+    'Makanan & Minuman': ['kopi', 'makan', 'minum', 'nasi', 'ayam', 'teh', 'roti', 'bakso', 'soto', 'warung', 'jajan', 'sarapan', 'es', 'kue', 'mie', 'sate', 'boba'],
+    Transportasi: ['bensin', 'ojek', 'grab', 'gojek', 'parkir', 'tol', 'bus', 'krl', 'kereta', 'angkot', 'taksi', 'bbm'],
+    Belanja: ['beli', 'belanja', 'baju', 'sepatu', 'tas', 'toko', 'kaos', 'celana'],
+    Tagihan: ['listrik', 'pulsa', 'internet', 'wifi', 'air', 'token', 'tagihan', 'cicilan', 'kos', 'sewa'],
+    Hiburan: ['film', 'bioskop', 'game', 'spotify', 'netflix', 'nonton', 'konser', 'wisata'],
+    Kesehatan: ['obat', 'dokter', 'apotek', 'vitamin', 'klinik'],
   };
-  const CAT_NAME = { 'food-drink': 'Makanan & Minuman', transport: 'Transportasi', shopping: 'Belanja', bills: 'Tagihan', entertainment: 'Hiburan', health: 'Kesehatan' };
   const guess = (text) => {
     const s = ` ${text.toLowerCase().replace(/[^a-z\s]/g, ' ')} `;
-    for (const [id, keys] of Object.entries(CAT_KEYS)) if (keys.some((k) => s.includes(` ${k} `))) return id;
-    return null;
+    for (const [name, keys] of Object.entries(CAT_KEYS)) if (keys.some((k) => s.includes(` ${k} `))) return name;
+    return 'Lainnya';
   };
-  const rupiah = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const rupiah = (n) => 'Rp' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
   const input = $('#try');
   if (input) {
-    const num = $('#t-num'), store = $('#t-store'), msg = $('#t-msg'), cats = $$('#t-cats .cat');
+    const num = $('#t-num'), store = $('#t-store'), cat = $('#t-cat');
     const run = () => {
       const text = input.value.trim();
       const amount = text ? parseAmount(text) : 0;
-      const cat = guess(text);
-      num.textContent = amount ? rupiah(amount) : '0';
-      store.textContent = parseStore(text) || 'Nama toko';
-      store.style.color = parseStore(text) ? '#1B1D1F' : '#5C6064';
-      cats.forEach((c) => c.classList.toggle('on', c.dataset.id === cat));
-      msg.textContent = !text ? 'Tulis pengeluaranmu, misalnya “kopi dua belas ribu”.'
-        : !amount ? 'Nominalnya belum terbaca. Coba “dua belas ribu” atau “12rb”.'
-        : `Pitik mencatat Rp${rupiah(amount)} sebagai ${cat ? CAT_NAME[cat] : 'Lainnya'}.`;
+      num.textContent = amount ? rupiah(amount) : 'Rp0';
+      store.textContent = parseStore(text) || (text ? 'Tanpa nama toko' : 'Tulis pengeluaranmu');
+      cat.textContent = amount ? guess(text) : 'Nominal belum terbaca';
     };
     input.addEventListener('input', run);
     run();
-  }
-
-  /* ---------- 5. video demo: hanya berputar saat terlihat; diam bila gerak dikurangi ---------- */
-  const video = $('.demo video');
-  if (video) {
-    if (reduce) { video.removeAttribute('autoplay'); video.pause(); video.controls = true; }
-    else if ('IntersectionObserver' in window) {
-      new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }), { threshold: 0.25 }).observe(video);
-    }
   }
 })();

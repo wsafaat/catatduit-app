@@ -1,30 +1,31 @@
 /* Halaman teks (kebijakan privasi): token dan font yang sama dengan halaman utama. */
-@font-face { font-family: 'Barlow'; font-weight: 400; font-display: swap; src: url(../assets/fonts/barlow-400.woff2) format('woff2'); }
-@font-face { font-family: 'Barlow'; font-weight: 500; font-display: swap; src: url(../assets/fonts/barlow-500.woff2) format('woff2'); }
-@font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url(../assets/fonts/barlow-600.woff2) format('woff2'); }
-@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url(../assets/fonts/barlow-condensed-700.woff2) format('woff2'); }
-:root { --deep: #0B2A66; --ground-cobalt: #174FB5; --amber: #FFB938; --amber-soft: #FFE08A; --paper: #F3F5F7; --ink: #1B1D1F; --m: clamp(16px, 2.2vw, 32px); }
+@font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url(../assets/fonts/inter-var.woff2) format('woff2'); } /* taste-skill-ignore: tipografi dipertahankan dari produk (sans sistem Android); Inter = padanan web yang di-host sendiri */
+:root { --paper: #F6F7F9; --ink: #14171A; --muted: #4D535A; --accent: #1750B5; --r: 16px; --pad: clamp(20px, 3vw, 44px); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Barlow', system-ui, sans-serif; font-size: 1.1875rem; line-height: 1.6; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-underline-offset: 4px; }
-:focus-visible { outline: 3px solid var(--ground-cobalt); outline-offset: 3px; }
-header.top { background: var(--deep); padding: 20px var(--m); display: flex; align-items: center; justify-content: space-between; }
-header.top img { height: 40px; width: auto; }
-header.top a.back { color: #fff; font-weight: 500; font-size: 1rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 1.125rem; line-height: 1.65; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; } /* taste-skill-ignore: tipografi dipertahankan dari produk (sans sistem Android); Inter = padanan web yang di-host sendiri */
+a { color: var(--accent); text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+header.top { padding: 20px var(--pad); display: flex; align-items: center; justify-content: space-between; }
+header.top img { height: 34px; width: auto; }
+header.top a.back { color: var(--ink); font-weight: 500; font-size: .875rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 header.top a.back:hover { text-decoration: underline; }
-.hero { background: var(--deep); color: #fff; padding: clamp(40px, 7vw, 96px) var(--m) clamp(48px, 7vw, 96px); }
-h1 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(4rem, 9.2vw, 8.5rem); line-height: .88; letter-spacing: -0.02em; }
-.hero .date { margin-top: 14px; font-size: 1rem; }
-.hero .lead { margin-top: 28px; max-width: 40ch; font-size: clamp(1.25rem, 1.1rem + .7vw, 1.625rem); line-height: 1.35; font-weight: 500; }
-main { padding: clamp(48px, 7vw, 96px) var(--m); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 1.6vw, 24px); }
-section { grid-column: 4 / 12; padding-block: 0 clamp(32px, 4vw, 56px); }
-h2 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1; margin: 0 0 12px; }
+.hero { background: var(--paper); border-radius: var(--r); margin: 0 12px; padding: clamp(48px, 8vw, 112px) var(--pad); }
+h1 { font-weight: 600; letter-spacing: -0.03em; font-size: clamp(2.5rem, 5.4vw, 4.25rem); line-height: 1.04; color: var(--accent); }
+.hero .date { margin-top: 14px; font-size: .875rem; color: var(--muted); }
+.hero .lead { margin-top: 24px; max-width: 44ch; font-size: 1.375rem; line-height: 1.45; }
+main { padding: clamp(56px, 8vw, 112px) var(--pad); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+section { grid-column: 4 / 11; }
+h2 { font-weight: 600; letter-spacing: -0.02em; font-size: 1.5rem; line-height: 1.2; margin: 40px 0 10px; }
+section > h2:first-child { margin-top: 0; }
 p + p { margin-top: 12px; }
+p, li { color: var(--muted); }
+.lead { color: var(--ink); }
 ul { padding-left: 22px; margin-top: 8px; }
 li { margin-bottom: 8px; }
-code { font-family: inherit; font-weight: 500; }
-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; margin-top: 12px; font-size: 1rem; }
-td { padding: 16px 18px; background: #fff; vertical-align: top; }
-td:first-child { font-weight: 600; width: 28%; }
-footer { background: var(--ground-cobalt); color: #fff; padding: 40px var(--m); font-size: 1rem; }
-@media (max-width: 900px) { section { grid-column: 1 / 13; } header.top img { height: 34px; } td, tr, table, tbody { display: block; width: 100%; } tr { background: #fff; margin-bottom: 8px; padding: 6px 0; } td { background: none; padding: 4px 16px; } td:first-child { width: 100%; } }
+code { font-family: inherit; font-weight: 500; color: var(--ink); }
+table { width: 100%; border-collapse: separate; border-spacing: 0 6px; margin-top: 12px; font-size: 1rem; }
+td { padding: 14px 16px; background: var(--paper); vertical-align: top; color: var(--muted); }
+td:first-child { font-weight: 600; width: 28%; color: var(--ink); }
+footer { padding: 28px var(--pad) 36px; font-size: .875rem; color: var(--muted); }
+footer a { color: var(--ink); }
+@media (max-width: 900px) { section { grid-column: 1 / 13; } td, tr, table, tbody { display: block; width: 100%; } tr { background: var(--paper); margin-bottom: 6px; padding: 4px 0; } td { background: none; padding: 4px 16px; } td:first-child { width: 100%; } }
