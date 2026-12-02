@@ -6,41 +6,18 @@
 <title>Kebijakan privasi primpn</title>
 <meta name="description" content="Kebijakan privasi primpn: data catatan keuanganmu tersimpan di HP, tanpa akun, tanpa iklan, tanpa pelacak." />
 <link rel="icon" href="assets/favicon.png" />
-<style>
-  :root { --cobalt:#1D5FD6; --deep:#123F9A; --ink:#1B1D1F; --muted:#5C6064; --ground:#F3F5F7; --soft:#DCF1FF; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ink); background: var(--ground); line-height: 1.65; }
-  a { color: var(--cobalt); }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 56px; }
-  header.top { padding: 18px 0; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-  .brand img { width: 40px; height: 40px; border-radius: 12px; }
-  .brand img.wm { width: auto; height: 34px; border-radius: 0; }
-  h1 { font-size: clamp(28px, 6vw, 40px); letter-spacing: -1px; line-height: 1.1; margin: 18px 0 6px; }
-  .date { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
-  .lead { background: var(--soft); border-radius: 16px; padding: 16px 18px; color: #0A3A80; font-size: 17px; margin-bottom: 8px; }
-  h2 { font-size: 21px; letter-spacing: -.3px; margin: 30px 0 8px; }
-  p, li { color: #34383C; font-size: 16px; }
-  p + p { margin-top: 10px; }
-  ul { padding-left: 22px; margin-top: 6px; }
-  li { margin-bottom: 6px; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 18px rgba(11,42,102,.07); font-size: 15px; margin-top: 8px; }
-  td { padding: 12px 14px; border-bottom: 1px solid #EEF1F4; vertical-align: top; }
-  td:first-child { font-weight: 600; width: 34%; }
-  tr:last-child td { border-bottom: 0; }
-  footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
-</style>
+<link rel="stylesheet" href="css/legal.css" />
 </head>
 <body>
-<div class="wrap">
-  <header class="top"><a class="brand" href="./"><img src="assets/app-icon.png" alt="" /><img class="wm" src="assets/wordmark.png" alt="primpn" /></a></header>
-
+<header class="top"><a href="./" aria-label="primpn, ke halaman unduhan"><img src="assets/wordmark-white.svg" alt="primpn" width="127" height="40" /></a><a class="back" href="./">Kembali ke halaman unduhan</a></header>
+<div class="hero">
   <h1>Kebijakan privasi</h1>
   <p class="date">Berlaku sejak 2 Desember 2026</p>
-
-  <p class="lead">Catatan keuanganmu tinggal di HP-mu. primpn tidak punya akun, tidak punya server penampung data, tidak memasang iklan, dan tidak memakai pelacak.</p>
-
-  <h2>1. Siapa kami</h2>
+  <p class="lead">primpn berjalan lokal di HP-mu dan tidak mengirim data ke server mana pun, kecuali cadangan Google Drive yang kamu pilih sendiri. Tanpa akun, tanpa iklan, tanpa pelacak.</p>
+</div>
+<main>
+<section>
+<h2>1. Siapa kami</h2>
   <p>primpn adalah aplikasi pencatat pengeluaran bulanan untuk Android, dibagikan lewat <a href="https://github.com/wsafaat/catatduit-app/releases">GitHub Releases</a>. Pengelolanya adalah pemilik repositori <a href="https://github.com/wsafaat/catatduit-app">wsafaat/catatduit-app</a>. Nama lama aplikasi ini adalah CatatDuit.</p>
 
   <h2>2. Data yang kami terima</h2>
@@ -91,7 +68,8 @@
   <h2>11. Pertanyaan</h2>
   <p>Tulis di <a href="https://github.com/wsafaat/catatduit-app/issues">halaman Issues</a>. Jangan menyertakan data keuangan pribadi.</p>
 
-  <footer><a href="./">Kembali ke halaman unduhan</a></footer>
-</div>
+</section>
+</main>
+<footer>© 2026 primpn · <a href="./">Halaman unduhan</a></footer>
 </body>
 </html>
